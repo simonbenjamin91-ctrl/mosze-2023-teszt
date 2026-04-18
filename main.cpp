@@ -3,42 +3,43 @@
 constexpr int N_ELEMENTS = 100;
 
 int main()
-{   //N_ELEMENTS-re javitani
-    int *b = new int[NELEMENTS];
+{   //N_ELEMENTS-re javitva
+    int *b = new int[N_ELEMENTS];
     
-    //(')-t (")-ra javitani es std::end-el befejezni
-    std::cout << '1-100 ertekek duplazasa'
+    //(')-t (")-ra javitva es std::end-el befejve
+    std::cout << "1-100 ertekek duplazasa"std::endl;
     
-    //for ciklus feltetele hianyos
-    for (int i = 0;)
+    //for ciklus feltetele javitva
+    for (int i = 0;i<N_ELEMENTS;i++)
     {
 
-     //cilus belso 1-tok kezdodjon nem 0-tol
-        b[i] = i * 2;
+     //cilus belso 1-tok kezdodik
+        b[i] = (i+1) * 2;
     }
 
-    //i ne legyen 0-ig szamolva 
-    for (int i = 0; i; i++)
+    //az i N_ELEMENTS-ig szamol
+    for (int i = 0; i<N_ELEMENTS; i++)
     {
 
-     //kiszamolt ertek kiiratasanak hianya
-        std::cout << "Ertek:"
+     //kiszamolt ertek kiiratasa
+       std::cout << "Ertek:" << b[i] << std::endl;
     }    
     std::cout << "Atlag szamitasa: " << std::endl;
     
-    //kezdo ertek megadasa hianyzik
-    int atlag;
+    //kezdo ertek megadasa
+    int atlag=0;
     
-    //";" helyett "," hasznal
-    for (int i = 0; i < N_ELEMENTS, i++)
+    //"," helyett ";" javitva
+    for (int i = 0; i < N_ELEMENTS; i++)
     {
       
-     //";" hianyzik  
-      atlag += b[i]
+     //";" potolva
+      atlag += b[i];
     }
     atlag /= N_ELEMENTS;
     std::cout << "Atlag: " << atlag << std::endl;
     
-    //memoriaszivargas
+    //memoriaszivargas megoldva
+    delete[] b;
     return 0;
 }
