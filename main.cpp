@@ -41,5 +41,7 @@ int main()
     
     //memoriaszivargas megoldva
     delete[] b;
+
+    std::cout<<"Extra kiiratás a git házi feladathoz"<<std::endl;
     return 0;
 }
